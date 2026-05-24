@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import SwipeDeck from "@/components/swipe/SwipeDeck";
+import LikedRestaurants from "@/components/swipe/LikedRestaurants";
 import { useRestaurants } from "@/hooks/useRestaurants";
 import { Restaurant, SwipeDirection } from "@/types";
 
@@ -71,15 +72,24 @@ export default function Home() {
           className="font-display text-3xl font-normal"
           style={{ color: "var(--fg)" }}
         >
-          All done
+          NO RESTAURANTS LEFT
         </h2>
-        <p className="text-sm" style={{ color: "var(--fg-muted)" }}>
-          ♥ {liked.length} liked
-        </p>
-        <p className="text-sm" style={{ color: "var(--fg-muted)" }}>
-          ✕ {disliked.length} passed
-        </p>
-        {/* TODO: show liked/disliked list */}
+        <p>Time to eat!</p>
+        <button
+          className="w-16 h-16 cursor-pointer rounded-full flex items-center justify-center text-xl transition-transform duration-150 hover:scale-110 active:scale-95"
+          style={{
+            background: "var(--bg-card)",
+            border: "1.5px solid var(--border)",
+            color: "var(--accent)",
+          }}
+        >
+          ↻
+        </button>
+        <div className="flex flex-row w-full justify-between">
+          <p>MATCHES</p>
+          <p>{liked.length}</p>
+        </div>
+        <LikedRestaurants restaurants={liked} />
       </div>
     );
   }
