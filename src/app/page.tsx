@@ -28,6 +28,13 @@ export default function Home() {
 
   const handleEmpty = () => setIsDone(true);
 
+  const handleRestart = () => {
+    setIsDone(false);
+    setLiked([]);
+    setDisliked([]);
+    refetch();
+  };
+
   if (loading) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
@@ -75,16 +82,18 @@ export default function Home() {
           NO RESTAURANTS LEFT
         </h2>
         <p>Time to eat!</p>
+
         <button
-          className="w-16 h-16 cursor-pointer rounded-full flex items-center justify-center text-xl transition-transform duration-150 hover:scale-110 active:scale-95"
+          onClick={handleRestart}
+          className="w-full p-4 rounded-3xl flex items-center justify-center transition-opacity hover:opacity-80 mt-auto"
           style={{
-            background: "var(--bg-card)",
-            border: "1.5px solid var(--border)",
-            color: "var(--accent)",
+            background: "var(--fg)",
+            color: "var(--bg)",
           }}
         >
-          ↻
+          ↻ Swipe Again
         </button>
+
         <div className="flex flex-row w-full justify-between">
           <p>MATCHES</p>
           <p>{liked.length}</p>
