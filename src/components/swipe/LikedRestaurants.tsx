@@ -29,7 +29,7 @@ export default function LikedRestaurants({
       {restaurants.map((r) => (
         <div
           key={r.id}
-          className="flex flex-row items-center gap-3 p-4 rounded-3xl"
+          className="flex flex-row items-center gap-4 p-4 rounded-3xl"
           style={{
             background: "var(--bg-card)",
           }}
@@ -54,10 +54,41 @@ export default function LikedRestaurants({
 
             {/* Cuisine tags */}
             {r.cuisine.length > 0 && (
-              <p className="truncate" style={{ color: "var(--fg-muted)" }}>
+              <p
+                className="truncate uppercase"
+                style={{ color: "var(--fg-muted)" }}
+              >
                 {formatCuisine(r.cuisine)}
               </p>
             )}
+
+            {/* Rating · Price · Open */}
+            <div
+              className="flex flex-row w-full justify-center items-center gap-2"
+              style={{ color: "var(--fg-muted)" }}
+            >
+              {r.rating && <span>★ {r.rating}</span>}
+              {r.priceLevel && (
+                <>
+                  <span>·</span>
+                  <span>{PRICE_MAP[r.priceLevel]}</span>
+                </>
+              )}
+              {r.openNow !== null && (
+                <>
+                  <span>·</span>
+                  <span
+                    style={{
+                      color: r.openNow
+                        ? "var(--accent-green)"
+                        : "var(--accent)",
+                    }}
+                  >
+                    {r.openNow ? "Open" : "Closed"}
+                  </span>
+                </>
+              )}
+            </div>
           </div>
         </div>
       ))}
