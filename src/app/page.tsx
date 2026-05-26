@@ -29,10 +29,10 @@ export default function Home() {
   const handleEmpty = () => setIsDone(true);
 
   const handleRestart = () => {
-    setIsDone(false);
     setLiked([]);
     setDisliked([]);
     refetch();
+    setIsDone(false);
   };
 
   if (loading) {
