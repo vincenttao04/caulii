@@ -94,10 +94,6 @@ export default function Home() {
           ↻ Swipe Again
         </button>
 
-        <div className="flex flex-row w-full justify-between">
-          <p>MATCHES</p>
-          <p>{liked.length}</p>
-        </div>
         <LikedRestaurants restaurants={liked} />
       </div>
     );
